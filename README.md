@@ -50,6 +50,6 @@ src/
   ui/                main menu + options, level select, to-do note + hints, win banner, buttons
 ```
 
-## Art and font
+## Art
 
 All the art is hand-drawn in Photoshop and lives in `public/assets/` (backgrounds, props, frog puppet parts, UI). `src/art/art.js` lists every file and loads them at startup; anything missing falls back to a simple placeholder shape, so the game always runs.
