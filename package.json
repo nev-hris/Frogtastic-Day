@@ -1,0 +1,19 @@
+{
+  "name": "frogtastic-day",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A mobile-first slapstick puzzle game about ruining a grumpy desert rain frog's day. Built with PixiJS.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

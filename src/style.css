@@ -1,0 +1,31 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #2e2420;
+  /* stop the page from scrolling / zooming while you drag things */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+/*
+  Paper grain overlay: your paper texture, multiplied over the whole game.
+  Make it stronger or softer with opacity.
+*/
+#grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* clicks go straight through to the game */
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  background-image: url('/assets/textures/paper-grain.jpg');
+  background-size: cover;
+}
