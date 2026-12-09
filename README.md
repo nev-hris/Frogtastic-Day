@@ -7,14 +7,23 @@ Built with **PixiJS**, **GSAP**, **Adobe Photoshop**.
 
 ![Frogtastic Day screenshot](docs/frogtastic-day.webp)
 
-## Play locally
+## Features
 
-```bash
-npm install
-npm run dev
-```
+- 9 levels, each with its own little prank to pull on the frog
+- Mobile-first touch controls, scaled to fit any phone screen (works with a mouse too)
+- Tilt your phone to play level 2 (or just swipe)
+- A to-do note in every level with picture hints: get stuck and the next one wiggles
+- Saved progress: beaten levels unlock the next one, and "Play" picks up where you left off
+- Sound effects, music for each level and a volume setting in Options
+- Hand-drawn art and a hand-made font
 
-Vite prints a **Network** address (e.g. `http://192.168.1.20:5173`). Open it on your phone (same Wi-Fi).
+## Controls
+
+- **Tap** things to poke, open or switch them on
+- **Drag** things to pick them up and move them
+- **Swipe** left and right to tilt the table in level 2
+- **Tilt** your phone instead: tap the **tilt phone** button in level 2
+- **Desktop:** click to tap, and click and drag to drag or swipe
 
 ## The levels
 
@@ -29,6 +38,22 @@ Vite prints a **Network** address (e.g. `http://192.168.1.20:5173`). Open it on 
 9. Evicted (the finale)
 
 **Testing shortcut:** add `?level=5` to the address (e.g. `http://localhost:5173/?level=5`) to jump straight into a level.
+
+## Built with
+
+- [PixiJS](https://pixijs.com/) 8.23
+- [GSAP](https://gsap.com/) 3.15
+- [Vite](https://vite.dev/) 8.3
+- Adobe Photoshop for all the art
+
+## Play locally
+
+```bash
+npm install
+npm run dev
+```
+
+Vite prints a **Network** address (e.g. `http://192.168.1.20:5173`). Open it on your phone (same Wi-Fi).
 
 ## Project structure
 
