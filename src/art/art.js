@@ -8,10 +8,15 @@ import { Assets, Container, NineSliceSprite, Sprite, Graphics } from 'pixi.js';
 //
 // Each picture is stored under its path without the extension, e.g.
 //   art['shared/radio']   → public/assets/shared/radio.png
-// To add a new drawing: add its path to FILES, then use it in the code.
+//
+// To keep the first load fast, only the drawings the menus need are loaded
+// at the start (BASE_FILES). Each level's drawings are loaded when that
+// level is opened (LEVEL_FILES).
+// To add a new drawing: add its path to the right list, then use it in the code.
 // ------------------------------------------------------------
 
-const FILES = [
+// Loaded at the start: the frog, the menus and props many levels use
+const BASE_FILES = [
   'frog/body.png',
   'frog/bowl-hat.png',
   'frog/cranky-cloud.png',
@@ -31,72 +36,6 @@ const FILES = [
   'frog/socks.png',
   'frog/soot.png',
   'frog/soup-lap.png',
-  'level1/bed-back.png',
-  'level1/bed-front.png',
-  'level1/bg.jpg',
-  'level1/blanket.png',
-  'level1/feather.png',
-  'level1/rug.png',
-  'level2/bg.jpg',
-  'level2/bird.png',
-  'level2/bowl.png',
-  'level2/soup-puddle.png',
-  'level2/table-base.png',
-  'level2/table-top.png',
-  'level3/bg.jpg',
-  'level3/hint-screw.png',
-  'level3/puddle.png',
-  'level4/bg.jpg',
-  'level4/box.png',
-  'level4/bubble-wrap.png',
-  'level4/handheld-blankscreen.png',
-  'level4/handheld.png',
-  'level4/phone-receiver.png',
-  'level4/phone-base.png',
-  'level4/stool.png',
-  'level5/bg.jpg',
-  'level5/coal.png',
-  'level5/gift.png',
-  'level5/hint-lightbulb.png',
-  'level5/jack-in-box.png',
-  'level5/jack-pop.png',
-  'level5/snowflake.png',
-  'level5/socks-gift.png',
-  'level6/bg.jpg',
-  'level6/brush.png',
-  'level6/easel.png',
-  'level6/ladybug.png',
-  'level6/painting-drips.png',
-  'level6/painting-scribble.png',
-  'level6/painting-smear.png',
-  'level6/painting.png',
-  'level6/palette.png',
-  'level6/water-glass.png',
-  'level7/bg.jpg',
-  'level7/board.png',
-  'level7/cat-eyes-awake.png',
-  'level7/cat-eyes-sleep.png',
-  'level7/cat.png',
-  'level7/cookie-jar.png',
-  'level7/cookie.png',
-  'level7/cushion.png',
-  'level7/mixer-light.png',
-  'level7/mixer.png',
-  'level8/bg.jpg',
-  'level8/bubble.png',
-  'level8/curtain.png',
-  'level8/ducky.png',
-  'level8/faucet.png',
-  'level8/tap-cold.png',
-  'level8/tap-hot.png',
-  'level8/tub.png',
-  'level8/water-stream.png',
-  'level9/bg-outside.jpg',
-  'level9/bg-room.jpg',
-  'level9/key.png',
-  'level9/pot-plant.png',
-  'level9/sign-friends.png',
-  'level9/sign-keep-out.png',
   'shared/beret.png',
   'shared/boombox.png',
   'shared/carpet-flat.png',
@@ -135,19 +74,121 @@ const FILES = [
   'ui/todo-tape.png',
 ];
 
+// Loaded when a level opens. If a level borrows a drawing from another
+// level's folder, list it here too (see levels 8 and 9).
+const LEVEL_FILES = {
+  1: [
+    'level1/bed-back.png',
+    'level1/bed-front.png',
+    'level1/bg.jpg',
+    'level1/blanket.png',
+    'level1/feather.png',
+    'level1/rug.png',
+  ],
+  2: [
+    'level2/bg.jpg',
+    'level2/bird.png',
+    'level2/bowl.png',
+    'level2/soup-puddle.png',
+    'level2/table-base.png',
+    'level2/table-top.png',
+  ],
+  3: [
+    'level3/bg.jpg',
+    'level3/hint-screw.png',
+    'level3/puddle.png',
+  ],
+  4: [
+    'level4/bg.jpg',
+    'level4/box.png',
+    'level4/bubble-wrap.png',
+    'level4/handheld-blankscreen.png',
+    'level4/handheld.png',
+    'level4/phone-receiver.png',
+    'level4/phone-base.png',
+    'level4/stool.png',
+  ],
+  5: [
+    'level5/bg.jpg',
+    'level5/coal.png',
+    'level5/gift.png',
+    'level5/hint-lightbulb.png',
+    'level5/jack-in-box.png',
+    'level5/jack-pop.png',
+    'level5/snowflake.png',
+    'level5/socks-gift.png',
+  ],
+  6: [
+    'level6/bg.jpg',
+    'level6/brush.png',
+    'level6/easel.png',
+    'level6/ladybug.png',
+    'level6/painting-drips.png',
+    'level6/painting-scribble.png',
+    'level6/painting-smear.png',
+    'level6/painting.png',
+    'level6/palette.png',
+    'level6/water-glass.png',
+  ],
+  7: [
+    'level7/bg.jpg',
+    'level7/board.png',
+    'level7/cat-eyes-awake.png',
+    'level7/cat-eyes-sleep.png',
+    'level7/cat.png',
+    'level7/cookie-jar.png',
+    'level7/cookie.png',
+    'level7/cushion.png',
+    'level7/mixer-light.png',
+    'level7/mixer.png',
+  ],
+  8: [
+    'level8/bg.jpg',
+    'level8/bubble.png',
+    'level8/curtain.png',
+    'level8/ducky.png',
+    'level8/faucet.png',
+    'level8/tap-cold.png',
+    'level8/tap-hot.png',
+    'level8/tub.png',
+    'level8/water-stream.png',
+    'level5/snowflake.png', // borrowed from level 5
+  ],
+  9: [
+    'level9/bg-outside.jpg',
+    'level9/bg-room.jpg',
+    'level9/key.png',
+    'level9/pot-plant.png',
+    'level9/sign-friends.png',
+    'level9/sign-keep-out.png',
+    'level4/box.png', // borrowed from level 4
+    'level5/gift.png', // borrowed from level 5
+    'level5/coal.png',
+    'level5/socks-gift.png',
+    'level7/cookie.png', // borrowed from level 7
+  ],
+};
+
 export const art = {};
 
-export async function loadArt() {
+// Loads a list of files into `art` (skips any that are already loaded)
+async function loadFiles(files) {
   await Promise.all(
-    FILES.map(async (file) => {
+    files.map(async (file) => {
+      const key = file.replace(/\.(png|jpg)$/, '');
+      if (art[key]) return; // already loaded
       try {
-        art[file.replace(/\.(png|jpg)$/, '')] = await Assets.load(`assets/${file}`);
+        art[key] = await Assets.load(`assets/${file}`);
       } catch {
         // not drawn yet → the placeholder is used
       }
     }),
   );
-  // short names used by the frog puppet code
+  addShortNames();
+}
+
+// Short names used by the frog puppet and prop code
+function addShortNames() {
   for (const key of Object.keys(art)) {
     if (key.startsWith('frog/')) art[key.slice(5)] = art[key];
   }
@@ -157,6 +198,16 @@ export async function loadArt() {
   art.palette = art['level6/palette'];
   art.curtain = art['level8/curtain'];
   art.ducky = art['level8/ducky'];
+}
+
+// Called once when the game starts
+export function loadArt() {
+  return loadFiles(BASE_FILES);
+}
+
+// Called before a level opens. Loading the same level twice is instant.
+export function loadLevelArt(number) {
+  return loadFiles(LEVEL_FILES[number] || []);
 }
 
 // Your art is drawn at 2× size, so it's shown at half size in the game.
