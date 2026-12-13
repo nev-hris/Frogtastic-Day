@@ -15,7 +15,7 @@ Built with **PixiJS**, **GSAP**, **Adobe Photoshop**.
 - A to-do note in every level with picture hints: get stuck and the next one wiggles
 - Saved progress: beaten levels unlock the next one, and "Play" picks up where you left off
 - Sound effects, music for each level and a volume setting in Options
-- Hand-drawn art and a hand-made font
+- Hand-drawn art
 
 ## Controls
 
